@@ -1,16 +1,20 @@
-# React + Vite
+# Taskly · Kanban board
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Organize tasks by status, filter by priority and review the board statistics. A guided tour introduces the controls.
 
-Currently, two official plugins are available:
+## Try the board
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+Create two tasks with different priorities. Move one to another column, filter by priority, then clear the filter. Both tasks should still be present, with the new status preserved after a reload.
 
-## React Compiler
+The [Zustand store](./src/store.js) persists tasks and preferences in browser local storage under `taskly-v1`. The [board filters](./src/components/BoardFilters.jsx) and [statistics](./src/components/BoardStats.jsx) are separate components.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+[Project website](https://kanban-board-rose-ten.vercel.app)
 
-## Expanding the ESLint configuration
+## Run locally
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+```sh
+npm ci
+npm run dev
+```
+
+Run `npm run lint` and `npm run build` before publishing. Use `npm run preview` to inspect the production build locally.
